@@ -39,13 +39,13 @@ pub fn uncaughtError(_: *Handler req: *httpz.Request, res: *httpz.Response, err:
 Instead of setting `server.dispatcher`, define a `dispatch` method:
 
 ```zig
-    pub fn dispatch(_: *Handler, action: httpz.Action(*Handler), req: *httpz.Request, res: *httpz.Response) !void
+pub fn dispatch(_: *Handler, action: httpz.Action(*Handler), req: *httpz.Request, res: *httpz.Response) !void
 ```
 
 What about cases previously using `ServerCtx(H, A)`? Simply change the `action` parameter of your `dispatch`:
 
 ```zig
-    pub fn dispatch(_: *Handler, action: httpz.Action(*RequestContext), req: *httpz.Request, res: *httpz.Response) !void
+pub fn dispatch(_: *Handler, action: httpz.Action(*RequestContext), req: *httpz.Request, res: *httpz.Response) !void
 ```
 
 Anyone using the existing `handle` overload (i.e. for deep integration, like JetZig), your handler should not need to change.
